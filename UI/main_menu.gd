@@ -1,5 +1,6 @@
 extends Control
 
+@export var level: PackedScene
 @export var instructions_menu: PackedScene
 @export var VERSION_FILE: StringName = "res://.VERSION"
 
