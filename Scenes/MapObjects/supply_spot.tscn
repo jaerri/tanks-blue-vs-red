@@ -1,6 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://52p2t7ltcuwy"]
 
-[ext_resource type="Script" path="res://Scripts/supply_spot.gd" id="1"]
+[ext_resource type="Script" uid="uid://da1d4qfoww81e" path="res://Scripts/supply_spot.gd" id="1"]
 
-[node name="SupplySpot" type="Node2D"]
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_n7nwx"]
+light_mode = 1
+
+[node name="SupplySpot" type="Node2D" unique_id=1087077552]
+material = SubResource("CanvasItemMaterial_n7nwx")
 script = ExtResource("1")

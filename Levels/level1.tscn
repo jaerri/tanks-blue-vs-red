@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://bqvkejceiialc"]
 
 [ext_resource type="PackedScene" uid="uid://b51v8hr8y7gtg" path="res://Levels/level.tscn" id="1_m6f6w"]
-[ext_resource type="PackedScene" uid="uid://bnibdwh56u3sr" path="res://Scenes/MapObjects/floor.tscn" id="2_302sc"]
+[ext_resource type="Script" uid="uid://ced0054c7mpen" path="res://Scripts/LevelBehaviour/level1.gd" id="2_aunfx"]
 [ext_resource type="PackedScene" uid="uid://bskeukcg2onbf" path="res://Scenes/MapObjects/wall.tscn" id="3_aunfx"]
+[ext_resource type="PackedScene" uid="uid://dwd2pps8tckkd" path="res://Levels/level2.tscn" id="3_j32wv"]
 [ext_resource type="PackedScene" uid="uid://bip4l3l7pbwj5" path="res://Scenes/Tanks/blue_tank.tscn" id="4_j32wv"]
 [ext_resource type="PackedScene" uid="uid://d4cndyy8tgt0p" path="res://Scenes/Tanks/red_tank.tscn" id="5_nq5j5"]
-[ext_resource type="PackedScene" path="res://Scenes/MapObjects/supply_spot.tscn" id="99_supply"]
+[ext_resource type="PackedScene" uid="uid://52p2t7ltcuwy" path="res://Scenes/MapObjects/supply_spot.tscn" id="99_supply"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_302sc"]
 vertices = PackedVector2Array(2415, 1615, 2463.6094, 1641.1406, -27.992188, 1664.8516, -15, 1615, -27, -32.960938, -15, -15, 2421.3594, -27.03125, 2415, -15, 1825, 335, 2015, 545, 1745, 545, 1395, 535, 1395, 265, 2025, 1235, 2215, 1235, 1795, 1355, 2345, 55, 2345, 1545, 2215, 965, 2175, 335, 2175, 265, 2025, 965, 2015, 735, 55, 55, 1825, 265, 1795, 1125, 1635, 1035, 1635, 725, 1745, 735, 1565, 1125, 1565, 1035, 1335, 1545, 1565, 1355, 1335, 1265, 1265, 1265, 1015, 1175, 1015, 985, 1565, 725, 1255, 795, 1255, 725, 515, 935, 905, 795, 855, 535, 905, 725, 515, 585, 585, 535, 1165, 265, 745, 985, 1165, 535, 855, 345, 585, 345, 745, 1175, 615, 1225, 545, 1225, 415, 1175, 415, 1105, 445, 935, 1265, 1545, 615, 1545, 545, 1545, 55, 1545, 145, 1175, 145, 1105, 445, 585)
@@ -15,168 +16,154 @@ parsed_geometry_type = 1
 source_geometry_mode = 2
 agent_radius = 15.0
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_302sc"]
-light_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aunfx"]
-light_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_j32wv"]
-light_mode = 1
-
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nq5j5"]
 light_mode = 1
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_utqd4"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_u55on"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pdma0"]
+light_mode = 1
+
 [node name="Level1" unique_id=1156998567 instance=ExtResource("1_m6f6w")]
+script = ExtResource("2_aunfx")
+next_level = ExtResource("3_j32wv")
 
 [node name="LevelIntro" parent="LevelIntro" parent_id_path=PackedInt32Array(493173336) index="1" unique_id=1431303232]
 text = "Level 1: Defense
 Survive and destroy all enemies"
 
-[node name="Map" type="Node2D" parent="." index="4" unique_id=1717437916]
-metadata/_edit_lock_ = true
+[node name="Floor" type="Polygon2D" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="0" unique_id=604866040]
+color = Color(0.47478575, 0.683351, 0.3767195, 1)
+polygon = PackedVector2Array(0, 0, 2400, 0, 2400, 1600, 0, 1600)
 
-[node name="Floor" parent="Map" index="0" unique_id=415627875 instance=ExtResource("2_302sc")]
-position = Vector2(226, 1309)
-scale = Vector2(167.51721, 106.6744)
-
-[node name="BorderTop" parent="Map" index="1" unique_id=1800234466 instance=ExtResource("3_aunfx")]
+[node name="BorderTop" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="1" unique_id=1800234466 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(1200, 20)
 scale = Vector2(75, 1.25)
 
-[node name="BorderBottom" parent="Map" index="2" unique_id=621009932 instance=ExtResource("3_aunfx")]
+[node name="BorderBottom" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="2" unique_id=1397681566 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(1200, 1580)
 scale = Vector2(75, 1.25)
 
-[node name="BorderLeft" parent="Map" index="3" unique_id=369774106 instance=ExtResource("3_aunfx")]
+[node name="BorderLeft" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="3" unique_id=902195984 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(20, 800)
 scale = Vector2(1.2500001, 50)
 
-[node name="BorderRight" parent="Map" index="4" unique_id=595030269 instance=ExtResource("3_aunfx")]
+[node name="BorderRight" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="4" unique_id=1058258819 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(2380, 800)
 scale = Vector2(1.2500001, 50)
 
-[node name="BaseWallN" parent="Map" index="5" unique_id=1127641148 instance=ExtResource("3_aunfx")]
-position = Vector2(280, 1140)
-scale = Vector2(7.5, 1.25)
-
-[node name="BaseWallE" parent="Map" index="6" unique_id=1859821149 instance=ExtResource("3_aunfx")]
+[node name="BaseWallE" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="5" unique_id=1758353556 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(580, 1400)
 scale = Vector2(1.25, 10)
 
-[node name="Wall1" parent="Map" index="7" unique_id=519028029 instance=ExtResource("3_aunfx")]
+[node name="BaseWallN" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="6" unique_id=73573775 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
+position = Vector2(280, 1140)
+scale = Vector2(7.5, 1.25)
+
+[node name="Wall1" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="7" unique_id=70697787 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(480, 760)
 scale = Vector2(1.25, 10)
 
-[node name="Wall2" parent="Map" index="8" unique_id=915700529 instance=ExtResource("3_aunfx")]
+[node name="Wall2" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="8" unique_id=793026493 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(1080, 760)
 scale = Vector2(10, 1.25)
 
-[node name="Wall3" parent="Map" index="9" unique_id=1518400766 instance=ExtResource("3_aunfx")]
+[node name="Wall3" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="9" unique_id=616591164 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(1600, 880)
 scale = Vector2(1.25, 8.75)
 
-[node name="Wall4" parent="Map" index="10" unique_id=1417122774 instance=ExtResource("3_aunfx")]
+[node name="Wall4" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="10" unique_id=467093262 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(2000, 300)
 scale = Vector2(10, 1.25)
 
-[node name="Wall5" parent="Map" index="11" unique_id=1544808239 instance=ExtResource("3_aunfx")]
+[node name="Wall5" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="11" unique_id=56184199 instance=ExtResource("3_aunfx")]
+modulate = Color(0.54901963, 0.57254905, 0.6117647, 1)
 position = Vector2(1300, 1420)
 scale = Vector2(1.25, 8.75)
 
-[node name="Building1" parent="Map" index="12" unique_id=1666815764 instance=ExtResource("3_aunfx")]
-modulate = Color(0.5019608, 0.36862746, 0.29803923, 1)
+[node name="Building1" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="12" unique_id=992799462 instance=ExtResource("3_aunfx")]
+modulate = Color(0.69316375, 0.53335977, 0.44907588, 1)
 position = Vector2(720.00006, 440)
 scale = Vector2(7.5, 5)
 
-[node name="Building2" parent="Map" index="13" unique_id=1782066685 instance=ExtResource("3_aunfx")]
-modulate = Color(0.5019608, 0.36862746, 0.29803923, 1)
+[node name="Building2" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="13" unique_id=1429065590 instance=ExtResource("3_aunfx")]
+modulate = Color(0.69316375, 0.53335977, 0.44907588, 1)
 position = Vector2(1280, 400)
 scale = Vector2(6.25, 7.5)
 
-[node name="Building3" parent="Map" index="14" unique_id=973754646 instance=ExtResource("3_aunfx")]
-modulate = Color(0.5019608, 0.36862746, 0.29803923, 1)
+[node name="Building3" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="14" unique_id=594960629 instance=ExtResource("3_aunfx")]
+modulate = Color(0.69316375, 0.53335977, 0.44907588, 1)
 position = Vector2(1880, 640)
 scale = Vector2(7.5, 5)
 
-[node name="Building4" parent="Map" index="15" unique_id=1858771483 instance=ExtResource("3_aunfx")]
-modulate = Color(0.5019608, 0.36862746, 0.29803923, 1)
+[node name="Building4" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="15" unique_id=141792843 instance=ExtResource("3_aunfx")]
+modulate = Color(0.69316375, 0.53335977, 0.44907588, 1)
 position = Vector2(880, 1080)
 scale = Vector2(7.5, 5)
 
-[node name="Building5" parent="Map" index="16" unique_id=1997090883 instance=ExtResource("3_aunfx")]
-modulate = Color(0.5019608, 0.36862746, 0.29803923, 1)
+[node name="Building5" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="16" unique_id=1891450170 instance=ExtResource("3_aunfx")]
+modulate = Color(0.69316375, 0.53335977, 0.44907588, 1)
 position = Vector2(1680, 1240)
 scale = Vector2(6.25, 6.25)
 
-[node name="Building6" parent="Map" index="17" unique_id=252223913 instance=ExtResource("3_aunfx")]
-modulate = Color(0.5019608, 0.36862746, 0.29803923, 1)
+[node name="Building6" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="17" unique_id=25218677 instance=ExtResource("3_aunfx")]
+modulate = Color(0.69316375, 0.53335977, 0.44907588, 1)
 position = Vector2(2120, 1100)
 scale = Vector2(5, 7.5)
 
-[node name="EnemyNavigation" type="Node" parent="." index="5" unique_id=310191264]
-
-[node name="NavigationRegion2D" type="NavigationRegion2D" parent="EnemyNavigation" index="0" unique_id=1324737540 groups=["navigation_polygon_source_geometry_group"]]
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="0" unique_id=740283409 groups=["navigation_polygon_source_geometry_group"]]
 navigation_polygon = SubResource("NavigationPolygon_302sc")
 
-[node name="PatrolPath1" type="Polygon2D" parent="EnemyNavigation" index="1" unique_id=882401947 groups=["enemy_patrol_paths"]]
+[node name="PatrolPath1" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="1" unique_id=1181777369 groups=["enemy_patrol_paths"]]
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(1593, 337, 871, 953, 615, 665, 2027, 444, 2215, 1437, 1446, 1180, 1076, 637, 344, 645, 933, 1279, 1721, 849, 151, 280)
 
-[node name="PatrolPath2" type="Polygon2D" parent="EnemyNavigation" index="2" unique_id=520938609 groups=["enemy_patrol_paths"]]
+[node name="PatrolPath2" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="2" unique_id=1507990572 groups=["enemy_patrol_paths"]]
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(374, 807, 1737, 627, 1997, 1067, 608, 618, 1487, 1341, 2257, 947, 1415, 223, 682, 195, 933, 1279, 1327, 345, 151, 280)
 
-[node name="BlueTank" parent="." index="6" unique_id=432529071 instance=ExtResource("4_j32wv")]
-position = Vector2(772.9999, 712.00006)
-rotation = -2.4528182
-
-[node name="TurretHitbox" parent="BlueTank/Hitbox" parent_id_path=PackedInt32Array(432529071, 871341606) index="0" unique_id=1961801923]
-rotation = 1.5707964
-scale = Vector2(0.100000225, 0.100000225)
-
-[node name="MuzzlePosition" parent="BlueTank/Turret" parent_id_path=PackedInt32Array(432529071, 413233402) index="2" unique_id=421353804]
-use_parent_material = false
-
-[node name="FiringEffect" parent="BlueTank/Turret/MuzzlePosition" index="0" unique_id=461974090]
-use_parent_material = false
-
-[node name="Node2D" parent="BlueTank" index="7" unique_id=999534001]
-position = Vector2(772.9999, 712.00006)
-
-[node name="EngineSound" parent="BlueTank" index="8" unique_id=215274819]
-attenuation = 1.0
-
-[node name="RedTank" parent="." index="7" unique_id=1478072948 instance=ExtResource("5_nq5j5")]
-position = Vector2(2066, 158)
-
-[node name="RedTank2" parent="." index="8" unique_id=1158902070 instance=ExtResource("5_nq5j5")]
-position = Vector2(718, 654)
-
-[node name="RedTank3" parent="." index="9" unique_id=1365790166 instance=ExtResource("5_nq5j5")]
-position = Vector2(1432, 1209)
-
-[node name="SupplySpot1" parent="." index="10" unique_id=759539922 instance=ExtResource("99_supply")]
-z_index = 2
-material = SubResource("CanvasItemMaterial_302sc")
+[node name="SupplySpot1" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="0" unique_id=1450133189 instance=ExtResource("99_supply")]
+material = SubResource("CanvasItemMaterial_nq5j5")
 position = Vector2(300, 1250)
 
-[node name="SupplySpot2" parent="." index="11" unique_id=1103617714 instance=ExtResource("99_supply")]
-z_index = 2
-material = SubResource("CanvasItemMaterial_aunfx")
+[node name="SupplySpot2" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="1" unique_id=657287159 instance=ExtResource("99_supply")]
+material = SubResource("CanvasItemMaterial_utqd4")
 position = Vector2(300, 1400)
 supply_type = 1
 
-[node name="SupplySpot3" parent="." index="12" unique_id=460917680 instance=ExtResource("99_supply")]
-z_index = 2
-material = SubResource("CanvasItemMaterial_j32wv")
+[node name="SupplySpot3" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="2" unique_id=2013865955 instance=ExtResource("99_supply")]
+material = SubResource("CanvasItemMaterial_u55on")
 position = Vector2(1550, 850)
 
-[node name="SupplySpot4" parent="." index="13" unique_id=1247370605 instance=ExtResource("99_supply")]
-z_index = 2
-material = SubResource("CanvasItemMaterial_nq5j5")
+[node name="SupplySpot4" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="3" unique_id=725425918 instance=ExtResource("99_supply")]
+material = SubResource("CanvasItemMaterial_pdma0")
 position = Vector2(2200, 1450)
 supply_type = 1
 
-[editable path="BlueTank"]
-[editable path="BlueTank/Turret"]
+[node name="RedTank" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="0" unique_id=432529071 instance=ExtResource("5_nq5j5")]
+position = Vector2(2066, 158)
+
+[node name="RedTank2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="1" unique_id=717853425 instance=ExtResource("5_nq5j5")]
+position = Vector2(718, 654)
+
+[node name="RedTank3" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="2" unique_id=588097776 instance=ExtResource("5_nq5j5")]
+position = Vector2(1432, 1209)
+
+[node name="BlueTank" parent="." index="8" unique_id=1342009248 instance=ExtResource("4_j32wv")]
+position = Vector2(435, 1213)
+rotation = -2.4528182
+ENGINE_POWER = 75.0

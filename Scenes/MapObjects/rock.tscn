@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://3tlvqmynp3g1"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_c5oim"]
+light_mode = 1
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_eex2w"]
+polygon = PackedVector2Array(-50, -30, 10, -50, 55, -10, 40, 40, -30, 45, -60, 10)
+
+[node name="Rock1" type="StaticBody2D" unique_id=1729800786 groups=["navigation_polygon_source_geometry_group"]]
+material = SubResource("CanvasItemMaterial_c5oim")
+collision_mask = 0
+
+[node name="Visual" type="Polygon2D" parent="." unique_id=1732736394]
+use_parent_material = true
+color = Color(0.376, 0.345, 0.314, 1)
+polygon = PackedVector2Array(-50, -30, 10, -50, 55, -10, 40, 40, -30, 45, -60, 10)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=286870725]
+polygon = PackedVector2Array(-50, -30, 10, -50, 55, -10, 40, 40, -30, 45, -60, 10)
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=369108323]
+occluder = SubResource("OccluderPolygon2D_eex2w")

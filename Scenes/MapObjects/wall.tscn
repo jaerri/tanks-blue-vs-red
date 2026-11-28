@@ -1,14 +1,24 @@
 [gd_scene format=3 uid="uid://bskeukcg2onbf"]
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aunfx"]
+light_mode = 1
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ql73s"]
 size = Vector2(32, 32)
 
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_ufovq"]
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
 [node name="Wall" type="StaticBody2D" unique_id=1800234466 groups=["navigation_polygon_source_geometry_group"]]
+material = SubResource("CanvasItemMaterial_aunfx")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=415627875]
+light_mask = 2
+use_parent_material = true
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1184858176]
 shape = SubResource("RectangleShape2D_ql73s")
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=415627875]
-light_mask = 2
-color = Color(0.1882353, 0.42352942, 0.74509805, 1)
-polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=2011468584]
+occluder = SubResource("OccluderPolygon2D_ufovq")

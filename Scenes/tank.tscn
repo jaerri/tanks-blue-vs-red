@@ -20,6 +20,7 @@ ProgressBar/styles/background = SubResource("StyleBoxFlat_evf4h")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_fn16i")
 
 [node name="Tank" type="CharacterBody2D" unique_id=177441930]
+z_index = 1
 collision_layer = 2
 collision_mask = 3
 motion_mode = 1

@@ -10,7 +10,6 @@ var cooldown_left := 0.0
 
 func _ready() -> void:
 	add_to_group("supply_spots")
-	z_index = 2
 	var unshaded := CanvasItemMaterial.new()
 	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	material = unshaded

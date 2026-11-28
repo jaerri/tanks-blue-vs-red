@@ -85,4 +85,16 @@ enabled = false
 zoom = Vector2(0.4, 0.4)
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1819966746]
+unique_name_in_owner = true
+visible = false
 color = Color(0.46618086, 0.4661808, 0.4661808, 1)
+
+[node name="Map" type="Node2D" parent="." unique_id=1322258741]
+z_index = -1
+metadata/_edit_lock_ = true
+
+[node name="EnemyNavigation" type="Node" parent="." unique_id=1233002053]
+
+[node name="Pickups" type="Node" parent="." unique_id=1082005641]
+
+[node name="Enemies" type="Node" parent="." unique_id=1460613376]

@@ -194,6 +194,6 @@ func _update_maintenance(delta: float) -> void:
 			maintenance_label.text = "REPLENISHING — E to leave | Movement and weapons locked"
 		else:
 			var nearby := nearest_supply()
-			maintenance_label.text = "E: replenish at green HEALTH or gold AMMO spots"
+			maintenance_label.text = ""
 			if nearby != null:
 				maintenance_label.text = "E: replenish HEALTH" if nearby.supply_type == 0 else "E: replenish AMMO"
