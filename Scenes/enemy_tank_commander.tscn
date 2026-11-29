@@ -92,6 +92,7 @@ delay_in_seconds = "10.0"
 unique_name_in_owner = true
 target_desired_distance = 20.0
 path_max_distance = 20.0
+debug_enabled = true
 
 [node name="EnemyGunner" type="Node2D" parent="." unique_id=1598210738]
 script = ExtResource("8_gunner")
@@ -104,4 +105,5 @@ metadata/_custom_type_script = "uid://x3u11tcrt4ls"
 [connection signal="state_physics_processing" from="StateChart/Root/Hunt" to="." method="_on_engaging_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Loiter/Seek" to="." method="_on_seek_state_entered"]
 [connection signal="event_received" from="StateChart/Root/Loiter/Search" to="." method="_on_search"]
+[connection signal="state_entered" from="StateChart/Root/Loiter/Search" to="." method="_on_search" binds= [&"navigation_finished"]]
 [connection signal="navigation_finished" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_navigation_finished"]
