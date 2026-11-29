@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://ca82xql7ofh2f" path="res://Scripts/ammo_counter.gd" id="6_x6rne"]
 
 [node name="BlueTank" unique_id=432529071 node_paths=PackedStringArray("commander") groups=["player"] instance=ExtResource("1_q2wdb")]
-ENGINE_POWER = 80.0
+ENGINE_POWER = 90.0
 commander = NodePath("Player")
 
 [node name="HUD" parent="." index="0" unique_id=67240621 instance=ExtResource("2_evf4h")]
@@ -43,7 +43,8 @@ ammo_counter = NodePath("AmmoCount")
 
 [node name="AmmoCount" type="Node" parent="Turret" index="0" unique_id=1922709883]
 script = ExtResource("6_x6rne")
-remaining = 10
+capacity = 16
+remaining = 15
 metadata/_custom_type_script = "uid://ca82xql7ofh2f"
 
 [node name="TankBlueGun" type="Sprite2D" parent="Turret" index="1" unique_id=527349090]
@@ -73,3 +74,4 @@ volume_db = -25.0
 
 [editable path="HUD"]
 [editable path="Turret"]
+[editable path="HealthBar"]

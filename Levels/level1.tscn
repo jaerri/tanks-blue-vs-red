@@ -16,16 +16,16 @@ parsed_geometry_type = 1
 source_geometry_mode = 2
 agent_radius = 15.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_aunfx"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_j32wv"]
+light_mode = 1
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_nq5j5"]
 light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_utqd4"]
-light_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_u55on"]
-light_mode = 1
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_pdma0"]
 light_mode = 1
 
 [node name="Level1" unique_id=1156998567 instance=ExtResource("1_m6f6w")]
@@ -130,27 +130,27 @@ navigation_polygon = SubResource("NavigationPolygon_302sc")
 
 [node name="PatrolPath1" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="1" unique_id=1181777369 groups=["enemy_patrol_paths"]]
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(1593, 337, 871, 953, 615, 665, 2027, 444, 2215, 1437, 1446, 1180, 1076, 637, 344, 645, 933, 1279, 1721, 849, 151, 280)
+polygon = PackedVector2Array(1759, 144, 871, 953, 111, 742, 2027, 444, 2215, 1437, 1446, 1180, 1076, 637, 190, 526, 276, 1287, 1721, 849, 151, 280)
 
 [node name="PatrolPath2" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="2" unique_id=1507990572 groups=["enemy_patrol_paths"]]
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(374, 807, 1737, 627, 1997, 1067, 608, 618, 1487, 1341, 2257, 947, 1415, 223, 682, 195, 933, 1279, 1327, 345, 151, 280)
+polygon = PackedVector2Array(374, 807, 1737, 627, 1997, 1067, 981, 384, 1487, 1341, 2257, 947, 1415, 223, 682, 195, 933, 1279, 1327, 345, 151, 280)
 
 [node name="SupplySpot1" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="0" unique_id=1450133189 instance=ExtResource("99_supply")]
-material = SubResource("CanvasItemMaterial_nq5j5")
+material = SubResource("CanvasItemMaterial_aunfx")
 position = Vector2(300, 1250)
 
 [node name="SupplySpot2" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="1" unique_id=657287159 instance=ExtResource("99_supply")]
-material = SubResource("CanvasItemMaterial_utqd4")
+material = SubResource("CanvasItemMaterial_j32wv")
 position = Vector2(300, 1400)
 supply_type = 1
 
 [node name="SupplySpot3" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="2" unique_id=2013865955 instance=ExtResource("99_supply")]
-material = SubResource("CanvasItemMaterial_u55on")
+material = SubResource("CanvasItemMaterial_nq5j5")
 position = Vector2(1550, 850)
 
 [node name="SupplySpot4" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="3" unique_id=725425918 instance=ExtResource("99_supply")]
-material = SubResource("CanvasItemMaterial_pdma0")
+material = SubResource("CanvasItemMaterial_utqd4")
 position = Vector2(2200, 1450)
 supply_type = 1
 
@@ -164,6 +164,5 @@ position = Vector2(718, 654)
 position = Vector2(1432, 1209)
 
 [node name="BlueTank" parent="." index="8" unique_id=1342009248 instance=ExtResource("4_j32wv")]
-position = Vector2(435, 1213)
-rotation = -2.4528182
-ENGINE_POWER = 75.0
+position = Vector2(460, 1353)
+rotation = -2.71695

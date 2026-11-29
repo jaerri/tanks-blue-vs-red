@@ -4,10 +4,12 @@ extends Node2D
 @warning_ignore("unused_signal")
 signal fire()
 
-var vehicle: PhysicsBody2D
+## The tank this commander controls
+var tank: Tank
+## The turret this commander controls (passed to gunner when present)
 var turret: Turret
+
+## Drive input (x = steer, y = speed)
 var tank_input := Vector2()
-## tell turret where to aim
+## Where the commander wants to aim from gunner
 var commander_target := Vector2()
-## turret's actual target, not where to aim
-var turret_target := Vector2()

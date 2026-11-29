@@ -54,7 +54,11 @@ position = Vector2(40, 0)
 stream = ExtResource("7_il2bd")
 volume_db = -2.0
 
+[node name="ReloadTimer" parent="Turret" index="3" unique_id=2057832275]
+wait_time = 3.0
+
 [connection signal="destroy" from="." to="EnemyTankCommander" method="_on_red_tank_destroy"]
 
 [editable path="Turret"]
 [editable path="Turret/MuzzlePosition/FiringEffect"]
+[editable path="HealthBar"]

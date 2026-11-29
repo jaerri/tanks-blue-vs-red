@@ -17,22 +17,21 @@ func _ready() -> void:
 	var enemies = get_tree().get_nodes_in_group("enemy")
 	remaining = enemies.size()
 	for e in enemies:
-		var tank = e as Tank
-		if tank:
-			tank.destroy.connect(_on_enemy_destroy)
+		if e:
+			e.destroy.connect(_on_enemy_destroy)
 
 	# Track the player tank in the "player" group for defeat condition
 	var players = get_tree().get_nodes_in_group("player")
 	if players.size() > 0:
-		player = players[0] as Tank
+		player = players[0]
 		if player:
 			player.destroy.connect(_on_player_destroy)
 
-func _on_enemy_destroy(tank: Tank) -> void:
+func _on_enemy_destroy(tank: Node2D) -> void:
 	remaining -= 1
 	print(tank.name, " destroyed! Remaining: ", remaining)
 
-func _on_player_destroy(_tank: Tank) -> void:
+func _on_player_destroy(_tank: Node2D) -> void:
 	lose()
 
 func win() -> void:

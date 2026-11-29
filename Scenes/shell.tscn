@@ -7,6 +7,7 @@
 size = Vector2(1, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6qnyw"]
+radius = 40.0
 
 [node name="Shell" type="Node2D" unique_id=2081780660]
 top_level = true

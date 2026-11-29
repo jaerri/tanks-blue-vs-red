@@ -7,6 +7,9 @@ signal health_changed(old: float, new: float)
 @export var MAX_HEALTH := 100.0
 @export var health := 100.0
 
+func _ready() -> void:
+	area_entered.connect(_on_area_entered)
+
 func change_damage(amount: float) -> void:
 	var old = health
 	health = clampf(health + amount, 0.0, MAX_HEALTH)

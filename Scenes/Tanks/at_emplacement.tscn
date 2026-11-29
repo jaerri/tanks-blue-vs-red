@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://0h7h7amigbus"]
+
+[ext_resource type="PackedScene" uid="uid://b307wuanbnmoj" path="res://Scenes/turret.tscn" id="1_qtkvk"]
+[ext_resource type="Script" uid="uid://x3u11tcrt4ls" path="res://Scripts/Commander/enemy_gunner.gd" id="2_if2w5"]
+[ext_resource type="Texture2D" uid="uid://bcy5ln2m174p7" path="res://Textures/Tanks/at_emplacement_base.svg" id="2_ynn44"]
+[ext_resource type="Texture2D" uid="uid://83tbj3orp675" path="res://Textures/Tanks/at_emplacement_carriage.svg" id="3_lhnjs"]
+[ext_resource type="Texture2D" uid="uid://7dt3xd1y3af0" path="res://Textures/Tanks/at_emplacement_gun.svg" id="4_re3yg"]
+[ext_resource type="Resource" uid="uid://l11xv5c8m5ur" path="res://Data/red_at_shell.tres" id="4_t3q27"]
+[ext_resource type="Script" uid="uid://7gl15wn6xyhf" path="res://Scripts/Health+Damage/hitbox.gd" id="6_re3yg"]
+[ext_resource type="Script" uid="uid://ckvxm6wq2mwds" path="res://Scripts/Commander/at_commander.gd" id="8_lspew"]
+[ext_resource type="PackedScene" uid="uid://t6cfhasup6qv" path="res://Scenes/health_bar.tscn" id="9_if2w5"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_4r2s0"]
+light_mode = 2
+
+[sub_resource type="GDScript" id="GDScript_lspew"]
+script/source = "extends StaticBody2D
+
+signal destroy
+
+var destroyed: bool = false;
+func _on_hitbox_die() -> void:
+	if destroyed:
+		return
+	destroyed = true
+	$Turret.commander.queue_free()
+	
+	# destruction effects
+	EffectSpawner.spawn_combat_effect(global_position, true)
+	modulate = Color.DIM_GRAY
+
+	# tell everybd we are dead
+	destroy.emit(self)
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s0pca"]
+radius = 0.01
+
+[node name="ATEmplacement" type="StaticBody2D" unique_id=1649851689 groups=["enemy"]]
+material = SubResource("CanvasItemMaterial_4r2s0")
+script = SubResource("GDScript_lspew")
+
+[node name="AtEmplacementBase" type="Sprite2D" parent="." unique_id=1166538355]
+use_parent_material = true
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("2_ynn44")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=605172825]
+shape = SubResource("CircleShape2D_s0pca")
+
+[node name="ATCommander" type="Node2D" parent="." unique_id=1167405114 node_paths=PackedStringArray("gunner")]
+script = ExtResource("8_lspew")
+gunner = NodePath("EnemyGunner")
+metadata/_custom_type_script = "uid://ckvxm6wq2mwds"
+
+[node name="EnemyGunner" type="Node2D" parent="ATCommander" unique_id=1370465733]
+script = ExtResource("2_if2w5")
+SPOTTING_RANGE = 600.0
+REACTION_TIME = 1.0
+metadata/_custom_type_script = "uid://x3u11tcrt4ls"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=856692072]
+collision_layer = 0
+collision_mask = 512
+script = ExtResource("6_re3yg")
+metadata/_custom_type_script = "uid://7gl15wn6xyhf"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1309854473]
+shape = SubResource("CircleShape2D_s0pca")
+
+[node name="Turret" parent="." unique_id=413233402 node_paths=PackedStringArray("commander") instance=ExtResource("1_qtkvk")]
+shell_data = ExtResource("4_t3q27")
+commander = NodePath("../ATCommander")
+
+[node name="AtEmplacementGun" type="Sprite2D" parent="Turret" unique_id=593193308]
+use_parent_material = true
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("4_re3yg")
+
+[node name="AtEmplacementCarriage" type="Sprite2D" parent="Turret" unique_id=547725269]
+use_parent_material = true
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("3_lhnjs")
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=1748564318]
+scale = Vector2(0.0625, 0.0625)
+remote_path = NodePath("../HealthBar")
+update_rotation = false
+update_scale = false
+
+[node name="HealthBar" parent="." unique_id=1455131544 node_paths=PackedStringArray("hitbox") instance=ExtResource("9_if2w5")]
+hitbox = NodePath("../Hitbox")
+
+[connection signal="die" from="Hitbox" to="." method="_on_hitbox_die"]
+
+[editable path="Turret"]

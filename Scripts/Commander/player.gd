@@ -16,10 +16,7 @@ func _process(delta: float) -> void:
 	# pass input to player controlled vehicle (tank here)
 	tank_input = Input.get_vector("left", "right", "forward", "backward")
 	commander_target = get_global_mouse_position()
-	
-	# update actual aimpoint
-	$Aimpoint.position = turret_target
-	
+	queue_redraw()
 	# update aim offset
 	aiming_offset_camera(delta)
 	
@@ -62,14 +59,16 @@ func aiming_offset_camera(delta: float) -> void:
 	#print("target_offset: ", target_offset)
 	#print("---")
 	
-func _draw() -> void:	
-	pass
+func _draw() -> void:
+	if turret:
+		var center := to_local(turret.actual_aimpoint)
+		draw_circle(center, turret.dispersion, Color(0.869, 0.778, 0.775, 0.4), false, 2.0)
 	#draw_circle(Vector2(), CAMERA_OFFSET_MAX, Color.DARK_BLUE, false)
 	
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_E:
-		if is_instance_valid(vehicle) and vehicle.has_method("toggle_maintenance"):
-			vehicle.toggle_maintenance()
+		if is_instance_valid(tank) and tank.has_method("toggle_maintenance"):
+			tank.toggle_maintenance()
 		return
 	if event.is_action_pressed("fire"):
 		fire.emit()

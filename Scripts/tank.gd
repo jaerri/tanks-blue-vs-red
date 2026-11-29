@@ -11,10 +11,10 @@ signal destroy(tank: Tank)
 @export var commander: Commander:
 	set(value):
 		# let the turret knows who our new commander object is
-		$Turret.commander = value
 		commander = value
 		if commander: 
-			commander.vehicle = self
+			%Turret.commander = commander
+			commander.tank = self
 
 # https://www.desmos.com/calculator/nkfahemaxk
 func SPEED_CURVE(t: float) -> float:
@@ -26,6 +26,8 @@ func SPEED_CURVE_DX(t: float) -> float:
 	
 var speed := 0.0 # -1 backward, 1 forward
 var steer := 0.0 # -1 left, 1 right
+
+var angular_velocity := 0.0
 
 func _simulate_rpm(current: float, target: float, maximum: float, delta: float) -> float:
 	if is_zero_approx(target):
@@ -48,8 +50,8 @@ func _accelerate(delta: float, input: Vector2) -> void:
 
 func _apply_tank_movement(delta: float) -> void:	
 	velocity = global_transform.y * SPEED_CURVE(speed) * ENGINE_POWER
-	rotate(
-		STEER_POWER * delta * steer
+	angular_velocity = STEER_POWER * delta * steer
+	rotate(angular_velocity
 		# constant steer for now
 		#* SPEED_CURVE(steer)
 	)
@@ -91,10 +93,6 @@ func _on_hitbox_die() -> void:
 
 	# tell everybd we are dead
 	destroy.emit(self)
-
-func _on_hitbox_health_changed(_old: float, new: float) -> void:
-	%ProgressBar.value = new
-
 
 var maintenance_active := false
 var maintenance_exit_left := 0.0

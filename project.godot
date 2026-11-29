@@ -87,6 +87,8 @@ esc={
 
 [layer_names]
 
+2d_physics/layer_1="Obstacles"
+2d_physics/layer_2="Tanks"
 2d_physics/layer_9="KineticDamage"
 2d_physics/layer_10="SoftDamage"
 

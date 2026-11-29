@@ -5,19 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://oy68qwyd3xyk" path="res://Sounds/tank_engine_running.wav" id="5_2nc7w"]
 [ext_resource type="Resource" uid="uid://ba1yi8ubvel5e" path="res://Data/blue_std_shell.tres" id="5_c7p7v"]
 [ext_resource type="Script" uid="uid://7gl15wn6xyhf" path="res://Scripts/Health+Damage/hitbox.gd" id="5_n7usw"]
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2nc7w"]
-light_mode = 2
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_evf4h"]
-bg_color = Color(0.7825932, 0.45191908, 0.38973013, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fn16i"]
-bg_color = Color(0.41960785, 0.8, 0.17254902, 1)
-
-[sub_resource type="Theme" id="Theme_42q8f"]
-ProgressBar/styles/background = SubResource("StyleBoxFlat_evf4h")
-ProgressBar/styles/fill = SubResource("StyleBoxFlat_fn16i")
+[ext_resource type="PackedScene" uid="uid://t6cfhasup6qv" path="res://Scenes/health_bar.tscn" id="5_vjxkb"]
 
 [node name="Tank" type="CharacterBody2D" unique_id=177441930]
 z_index = 1
@@ -52,31 +40,12 @@ use_parent_material = true
 
 [node name="RemoteTransform2D" type="RemoteTransform2D" parent="." unique_id=1571754363]
 scale = Vector2(0.25, 0.25)
-remote_path = NodePath("../Node2D")
+remote_path = NodePath("../HealthBar")
 update_rotation = false
 update_scale = false
 
-[node name="Node2D" type="Node2D" parent="." unique_id=999534001]
-top_level = true
-scale = Vector2(0.25, 0.25)
-
-[node name="ProgressBar" type="ProgressBar" parent="Node2D" unique_id=1375046487]
-unique_name_in_owner = true
-material = SubResource("CanvasItemMaterial_2nc7w")
-anchors_preset = -1
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -58.0
-offset_top = -100.0
-offset_right = 58.0
-offset_bottom = -84.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_42q8f")
-step = 1.0
-value = 100.0
-show_percentage = false
+[node name="HealthBar" parent="." unique_id=1455131544 node_paths=PackedStringArray("hitbox") instance=ExtResource("5_vjxkb")]
+hitbox = NodePath("../Hitbox")
 
 [node name="EngineSound" type="AudioStreamPlayer2D" parent="." unique_id=215274819]
 unique_name_in_owner = true
@@ -86,8 +55,7 @@ autoplay = true
 max_distance = 1000.0
 attenuation = 3.0
 
-[connection signal="area_entered" from="Hitbox" to="Hitbox" method="_on_area_entered"]
 [connection signal="die" from="Hitbox" to="." method="_on_hitbox_die"]
-[connection signal="health_changed" from="Hitbox" to="." method="_on_hitbox_health_changed"]
 
 [editable path="Turret"]
+[editable path="HealthBar"]

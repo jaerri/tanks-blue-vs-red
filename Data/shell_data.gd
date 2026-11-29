@@ -14,4 +14,14 @@ extends Resource
 @export var EXPLOSIVE_DAMAGE: float
 @export var EXPLOSIVE_RANGE: float
 
+@export_group("Dispersion")
+@export var BASE_DISPERSION := 10.0
+@export var ACCURACY_SPEED_FACTOR := 40.0
+@export var ACCURACY_STEER_FACTOR := 30.0
+@export var ACCURACY_RANGE_FACTOR := 15.0
+@export var ACCURACY_AIM_FACTOR := 15.0
+@export var ACCURACY_RECOVERY_RATE := 15.0
+@export var MAX_DISPERSION := 80.0
+
+
 	

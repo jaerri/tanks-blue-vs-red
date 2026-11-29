@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://t6cfhasup6qv"]
+
+[ext_resource type="Script" uid="uid://btkvnkw10uik1" path="res://Scripts/health_bar.gd" id="1_78m4n"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2nc7w"]
+light_mode = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6c1wy"]
+bg_color = Color(0.7825932, 0.45191908, 0.38973013, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iirto"]
+bg_color = Color(0.41960785, 0.8, 0.17254902, 1)
+
+[sub_resource type="Theme" id="Theme_42q8f"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_6c1wy")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_iirto")
+
+[node name="HealthBar" type="Node2D" unique_id=1455131544]
+top_level = true
+scale = Vector2(0.25, 0.25)
+script = ExtResource("1_78m4n")
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=166387665]
+unique_name_in_owner = true
+material = SubResource("CanvasItemMaterial_2nc7w")
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.0
+offset_top = -100.0
+offset_right = 58.0
+offset_bottom = -84.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_42q8f")
+step = 1.0
+value = 100.0
+show_percentage = false

@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bskeukcg2onbf" path="res://Scenes/MapObjects/wall.tscn" id="3_eex2w"]
 [ext_resource type="PackedScene" uid="uid://bip4l3l7pbwj5" path="res://Scenes/Tanks/blue_tank.tscn" id="3_vr4rd"]
 [ext_resource type="PackedScene" uid="uid://3tlvqmynp3g1" path="res://Scenes/MapObjects/rock.tscn" id="4_ltsrt"]
+[ext_resource type="PackedScene" uid="uid://0h7h7amigbus" path="res://Scenes/Tanks/at_emplacement.tscn" id="7_2jaon"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_2cw1i"]
 vertices = PackedVector2Array(1635, 265, 1405, 265, 972.1172, 245.14844, 913.47656, 193.03125, 295, 1545, 1635, 1415, 2065, 1395, 2255, 1395, 2345, 1545, 1635, 455, 2065, 395, 2255, 395, 1995, 525, 1765, 525, 935, 775, 1195, 675, 1765, 595, 1995, 595, 1893.4766, 773.03125, 1817.4375, 798.3672, 1555, 805, 1325, 805, 863.53125, 320.5, 935, 585, 865, 585, 775, 555, 775, 485, 823.5703, 273.8828, 2255, 1205, 2065, 1205, 1995, 1155, 1995, 1085, 2255, 205, 2345, 55, 1931.3906, 894.21875, 1952.1172, 825.14844, 951.3906, 1434.2188, 1405, 1415, 863.53125, 1440.5, 255, 55, 2065, 205, 935, 1115, 935, 925, 1125, 1025, 1125, 1255, 865, 1115, 913.47656, 1313.0313, 775, 1215, 775, 1145, 1405, 1225, 1195, 1255, 1195, 1025, 1325, 875, 972.1172, 1365.1484, 1195, 445, 1405, 455, 1555, 875, 1803.5703, 853.8828, 1843.5313, 900.5, 1765, 1085, 1635, 1225, 1765, 1155, 425, 555, 295, 825, 255, 825, 425, 485, 951.3906, 314.21875, 865, 775, 823.5703, 1393.8828, 425, 1215, 837.4375, 1338.3672, 865, 925, 425, 1145, 837.4375, 218.36719, 1125, 445, 1125, 675)
@@ -15,9 +16,6 @@ outlines = Array[PackedVector2Array]([PackedVector2Array(20, 13, 31, 1571, 2384,
 parsed_geometry_type = 1
 source_geometry_mode = 2
 agent_radius = 15.0
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ltsrt"]
-light_mode = 1
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_2jaon"]
 light_mode = 1
@@ -31,8 +29,15 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_k0lmg"]
 light_mode = 1
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ls4d1"]
+light_mode = 1
+
 [node name="Level3" unique_id=1156998567 instance=ExtResource("1_2385j")]
 script = ExtResource("2_vr4rd")
+
+[node name="LevelIntro" parent="LevelIntro" parent_id_path=PackedInt32Array(493173336) index="1" unique_id=1431303232]
+text = "Level 3: Last Stand
+Hold and survive the last attack. Good luck Commander!"
 
 [node name="Floor" type="Polygon2D" parent="Map" parent_id_path=PackedInt32Array(1322258741) index="0" unique_id=519156973]
 color = Color(0.47478575, 0.683351, 0.3767195, 1)
@@ -157,77 +162,85 @@ navigation_polygon = SubResource("NavigationPolygon_2cw1i")
 
 [node name="PatrolPath1" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="1" unique_id=922094603 groups=["enemy_patrol_paths"]]
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(1593, 337, 871, 953, 615, 665, 2027, 444, 2215, 1437, 1446, 1180, 1076, 637, 344, 645, 933, 1279, 1721, 849, 151, 280)
+polygon = PackedVector2Array(2032, 157, 2215, 1437, 1578, 1481, 460, 1358, 509, 267)
+
+[node name="PatrolPath2" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="2" unique_id=607804577 groups=["enemy_patrol_paths"]]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(2169, 746, 754, 701, 674, 1344, 1925, 1418)
+
+[node name="PatrolPath3" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="3" unique_id=1041318139 groups=["enemy_patrol_paths"]]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(2151, 1037, 329, 1017, 674, 1344, 1899, 1562)
+
+[node name="PatrolPath4" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="4" unique_id=746657157 groups=["enemy_patrol_paths"]]
+color = Color(1, 1, 1, 0)
+polygon = PackedVector2Array(2017, 222, 774, 607, 674, 1344)
 
 [node name="HealthSpot1" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="0" unique_id=1087077552 instance=ExtResource("2_eh6o7")]
 z_index = 2
-material = SubResource("CanvasItemMaterial_ltsrt")
+material = SubResource("CanvasItemMaterial_2jaon")
 position = Vector2(557, 638)
 
 [node name="HealthSpot2" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="1" unique_id=1917502792 instance=ExtResource("2_eh6o7")]
 z_index = 2
-material = SubResource("CanvasItemMaterial_2jaon")
+material = SubResource("CanvasItemMaterial_2cw1i")
 position = Vector2(1276, 1301)
 
 [node name="AmmoSpot1" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="2" unique_id=986236626 instance=ExtResource("2_eh6o7")]
 z_index = 2
-material = SubResource("CanvasItemMaterial_2cw1i")
+material = SubResource("CanvasItemMaterial_0ywmm")
 position = Vector2(563, 1057)
 supply_type = 1
 
 [node name="AmmoSpot2" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="3" unique_id=1803911979 instance=ExtResource("2_eh6o7")]
 z_index = 2
-material = SubResource("CanvasItemMaterial_0ywmm")
+material = SubResource("CanvasItemMaterial_k0lmg")
 position = Vector2(754, 840)
 supply_type = 1
 
 [node name="AmmoSpot3" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="4" unique_id=475114172 instance=ExtResource("2_eh6o7")]
 z_index = 2
-material = SubResource("CanvasItemMaterial_k0lmg")
+material = SubResource("CanvasItemMaterial_ls4d1")
 position = Vector2(1281, 210)
 supply_type = 1
 
-[node name="AT1" type="Marker2D" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="0" unique_id=1117618933]
-position = Vector2(1960, 360)
-rotation = 3.14159
-gizmo_extents = 32.0
-
-[node name="AT2" type="Marker2D" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="1" unique_id=1688151099]
-position = Vector2(1960, 1340)
-rotation = 3.14159
-gizmo_extents = 32.0
-
-[node name="RedTank" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="2" unique_id=432529071 instance=ExtResource("2_c5oim")]
+[node name="RedTank" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="0" unique_id=432529071 instance=ExtResource("2_c5oim")]
 z_index = 0
 position = Vector2(2225, 134)
 
-[node name="RedTank2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="3" unique_id=332939441 instance=ExtResource("2_c5oim")]
+[node name="RedTank2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="1" unique_id=332939441 instance=ExtResource("2_c5oim")]
 z_index = 0
 position = Vector2(2285, 494)
 
-[node name="RedTank3" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="4" unique_id=1835192740 instance=ExtResource("2_c5oim")]
+[node name="RedTank3" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="2" unique_id=1835192740 instance=ExtResource("2_c5oim")]
 z_index = 0
 position = Vector2(1694, 623)
 
-[node name="RedTank4" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="5" unique_id=1437694149 instance=ExtResource("2_c5oim")]
+[node name="RedTank4" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="3" unique_id=1437694149 instance=ExtResource("2_c5oim")]
 z_index = 0
 position = Vector2(2285, 831)
 
-[node name="RedTank5" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="6" unique_id=2077574168 instance=ExtResource("2_c5oim")]
+[node name="RedTank5" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="4" unique_id=2077574168 instance=ExtResource("2_c5oim")]
 z_index = 0
 position = Vector2(2285, 991)
 
-[node name="RedTank6" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="7" unique_id=1537267391 instance=ExtResource("2_c5oim")]
+[node name="RedTank6" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="5" unique_id=1537267391 instance=ExtResource("2_c5oim")]
 z_index = 0
 position = Vector2(2298, 1180)
 
-[node name="RedTank7" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="8" unique_id=153668955 instance=ExtResource("2_c5oim")]
+[node name="RedTank7" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="6" unique_id=153668955 instance=ExtResource("2_c5oim")]
 z_index = 0
-position = Vector2(1964, 1339)
+position = Vector2(1796, 1211)
 
-[node name="RedTank8" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="9" unique_id=1488278580 instance=ExtResource("2_c5oim")]
+[node name="RedTank8" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="7" unique_id=1488278580 instance=ExtResource("2_c5oim")]
 z_index = 0
 position = Vector2(2253, 1463)
+
+[node name="ATEmplacement" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="8" unique_id=1649851689 instance=ExtResource("7_2jaon")]
+position = Vector2(1960, 1339)
+
+[node name="ATEmplacement2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="9" unique_id=394177301 instance=ExtResource("7_2jaon")]
+position = Vector2(1958, 359)
 
 [node name="BlueTank" parent="." index="8" unique_id=736965105 instance=ExtResource("3_vr4rd")]
 position = Vector2(548, 831)
