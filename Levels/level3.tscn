@@ -245,4 +245,3 @@ position = Vector2(1958, 359)
 [node name="BlueTank" parent="." index="8" unique_id=736965105 instance=ExtResource("3_vr4rd")]
 position = Vector2(548, 831)
 rotation = -1.5613831
-ENGINE_POWER = 75.0

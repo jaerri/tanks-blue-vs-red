@@ -62,7 +62,7 @@ func aiming_offset_camera(delta: float) -> void:
 func _draw() -> void:
 	if turret:
 		var center := to_local(turret.actual_aimpoint)
-		draw_circle(center, turret.dispersion, Color(0.869, 0.778, 0.775, 0.4), false, 2.0)
+		draw_circle(center, turret.dispersion, Color(0.936, 0.0, 0.002, 0.8), false, 1.0)
 	#draw_circle(Vector2(), CAMERA_OFFSET_MAX, Color.DARK_BLUE, false)
 	
 func _input(event: InputEvent) -> void:

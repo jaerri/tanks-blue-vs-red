@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cdm4j6pmg73xw"]
+
+[ext_resource type="Script" uid="uid://dyjwmeaqmt033" path="res://UI/Components/credits.gd" id="1_nm7lk"]
+
+[node name="Credits" type="Control" unique_id=1100720991]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nm7lk")
+
+[node name="Background" type="ColorRect" parent="." unique_id=2008087933]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09019608, 0.16862746, 0.3019608, 1)
+
+[node name="Title" type="Label" parent="." unique_id=1197689012]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.05
+anchor_right = 0.5
+anchor_bottom = 0.05
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="GameNameLabel" type="Label" parent="." unique_id=186439752]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.2
+anchor_right = 0.5
+anchor_bottom = 0.2
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 26
+text = "TANKS! BLUE VS RED"
+
+[node name="TeamNameLabel" type="Label" parent="." unique_id=673976652]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.3
+anchor_right = 0.38500002
+anchor_bottom = 0.569
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+text = "DEVELOPED BY Cadelak Gamez
+Adebayo Onajoko 
+Minh Khoa Le
+Caroline Aneya
+Mojolaoluwa Adebayo"
+
+[node name="ResourcesLabel" type="Label" parent="." unique_id=820052538]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.9
+anchor_top = 0.3
+anchor_right = 0.9
+anchor_bottom = 0.5
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 20
+text = "RESOURCES
+Engine: Godot
+Graphics and Sprites: TBC
+Background Music: TBC
+Sound Effects: TBC"
+
+[node name="BackButton" type="Button" parent="." unique_id=2032514513]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 500.0
+offset_right = 600.0
+offset_bottom = 565.0
+theme_override_font_sizes/font_size = 22
+text = "BACK
+"

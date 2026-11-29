@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://87jf173rjfjq"]
 
-[ext_resource type="Script" uid="uid://cwja3l60oq5kp" path="res://UI/Components/instructions_menu.gd" id="1_jooyl"]
+[ext_resource type="Script" uid="uid://coyq1fbopwrk6" path="res://UI/Components/instructions_menu.gd" id="1_jooyl"]
 
 [node name="InstructionsMenu" type="Control" unique_id=1070546242]
 layout_mode = 3
@@ -20,18 +20,18 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.09019608, 0.16862746, 0.3019608, 1)
 
-[node name="TitleLabel" type="Label" parent="." unique_id=270702820]
+[node name="Title" type="Label" parent="." unique_id=1008193848]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -135.0
 offset_right = 135.0
-offset_bottom = 113.0
+offset_bottom = 55.0
 grow_horizontal = 2
 theme_override_font_sizes/font_size = 40
-text = "HOW TO PLAY
-"
+text = "HOW TO PLAY"
+horizontal_alignment = 1
 
 [node name="InstructionsLabel" type="Label" parent="." unique_id=546815030]
 layout_mode = 0
@@ -43,23 +43,27 @@ theme_override_font_sizes/font_size = 22
 text = "OBJECTIVE:
 Defend against the invading Red Force.
 
-GAMEPLAY:
-Control your tank and spot enemy tanks.
-Avoid enemy attacks and defeat the Red tanks.
-Navigate through obstacles. Complete levels to progress through the game.
-
 CONTROLS:
 WASD or arrow buttons to move the tank.
 Left mouse button to fire.
-"
 
-[node name="BackButton" type="Button" parent="." unique_id=427211232]
-custom_minimum_size = Vector2(200, 60)
-layout_mode = 0
-offset_left = 41.0
-offset_top = 464.0
-offset_right = 241.0
-offset_bottom = 524.0
-theme_override_font_sizes/font_size = 24
+TIPS:
+Damage decreases with range.
+Slow down to increase accuracy
+Find and use supply points throughout the map."
+
+[node name="BackButton" type="Button" parent="." unique_id=1262442620]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 50)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.8
+anchor_right = 0.5
+anchor_bottom = 0.8
+grow_horizontal = 2
+grow_vertical = 0
 text = "BACK
+
+
 "
