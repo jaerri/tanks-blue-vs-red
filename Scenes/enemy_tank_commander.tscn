@@ -92,7 +92,6 @@ delay_in_seconds = "10.0"
 unique_name_in_owner = true
 target_desired_distance = 20.0
 path_max_distance = 20.0
-debug_enabled = true
 
 [node name="EnemyGunner" type="Node2D" parent="." unique_id=1598210738]
 script = ExtResource("8_gunner")

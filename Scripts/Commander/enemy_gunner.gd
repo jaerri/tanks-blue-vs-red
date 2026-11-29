@@ -88,6 +88,5 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	if DEBUG:
 		draw_circle(Vector2(), SPOTTING_RANGE, Color.YELLOW, false)
-		if spotted_tank:
-			draw_line(Vector2(), to_local(commander.turret.actual_aimpoint), Color.RED, 1.0)
+		draw_line(Vector2(), to_local(commander.turret.actual_aimpoint), Color.RED, 1.0)
 			

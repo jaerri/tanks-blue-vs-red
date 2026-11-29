@@ -20,7 +20,6 @@ func _on_patrol_state_entered() -> void:
 	var paths := get_tree().get_nodes_in_group("enemy_patrol_paths")
 	var path := (paths[randi_range(0, paths.size()-1)] as Polygon2D).polygon
 	set_patrol_path(path, randi_range(0, path.size()-1))
-	commander_target = global_position + Vector2.from_angle(global_rotation) * 50
 	
 func set_patrol_path(path: PackedVector2Array, start_idx: int = 0) -> void:
 	patrol_path = path
@@ -33,7 +32,11 @@ func _on_patrol_state_physics_processing(_delta: float) -> void:
 			set_patrol_path(patrol_path, 0)
 		else:
 			patrol_idx += 1
-
+	# randomly point target to the front
+	if randf() < 0.01:
+		var angle = global_rotation + deg_to_rad(randf() * 20) + PI / 2
+		commander_target = global_position + Vector2.from_angle(angle) * turret.shell_data.MAX_RANGE
+	
 # --- Engage state ---
 
 func _on_engaging_state_physics_processing(delta: float) -> void:
