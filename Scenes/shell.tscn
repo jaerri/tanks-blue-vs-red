@@ -39,4 +39,4 @@ metadata/_custom_type_script = "uid://erfl1cnnp6gm"
 shape = SubResource("CircleShape2D_6qnyw")
 disabled = true
 
-[connection signal="body_entered" from="KineticHurtbox" to="." method="_on_kinetic_hurtbox_sth_entered" unbinds=1]
+[connection signal="body_entered" from="KineticHurtbox" to="." method="_on_kinetic_hurtbox_body_entered"]

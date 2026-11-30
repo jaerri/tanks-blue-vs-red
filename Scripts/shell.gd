@@ -20,33 +20,26 @@ func go(_data: ShellData, target: Vector2) -> void:
 	$ExplosiveHurtbox.get_damage = get_explosive_damage
 	
 # at this point my code flow is pretty bad
-var destroyed := false
-func destroy() -> void:
-	# only destroy once pls
-	if (destroyed):
-		return
-	EffectSpawner.spawn_combat_effect(global_position, false)
-	destroyed = true
-	queue_free()
-
 var exploded := false
-func explode():
-	if (exploded):
+func explode(kinetic: bool = false):
+	if exploded:
 		return
 	exploded = true
 	velocity = Vector2()
 	
 	# enable explosiooo
-	$ExplosiveHurtbox/CollisionShape2D.set_deferred("disabled", false)
-	await get_tree().create_timer(0.1).timeout
-	destroy()
+	EffectSpawner.spawn_combat_effect(global_position, false)
+	if not kinetic:
+			$ExplosiveHurtbox/CollisionShape2D.set_deferred("disabled", false)
+			await get_tree().create_timer(0.2).timeout
+	queue_free()
 
 # get kinetic also means shell has hit, destroy
 func get_kinetic_damage(_hitbox: Hitbox) -> float:
-	print("dist: ", total_distance)
-	print("range ratio: " + str(total_distance/data.MAX_RANGE))
+	#print("dist: ", total_distance)
+	#print("range ratio: " + str(total_distance/data.MAX_RANGE))
 	print("kinetic ratio: " + str(data.KINETIC_DAMAGE_CURVE.sample(total_distance / data.MAX_RANGE)))
-	destroy()
+	explode(true)
 	return lerpf(
 		data.MIN_KINETIC_DAMAGE, 
 		data.MAX_KINETIC_DAMAGE, 
@@ -55,7 +48,7 @@ func get_kinetic_damage(_hitbox: Hitbox) -> float:
 
 # explosive does not call explode, allow multiple hits
 func get_explosive_damage(hitbox: Hitbox) -> float:
-	print("explosive: ", )
+	print("explosive")
 	var r = hitbox.global_position.distance_to($ExplosiveHurtbox.global_position)
 	return data.EXPLOSIVE_DAMAGE * max(0.0, 1.0 - r / data.EXPLOSIVE_RANGE)
 
@@ -70,6 +63,6 @@ func _physics_process(delta: float) -> void:
 	if total_distance >= target_distance:
 		explode()
 
-func _on_kinetic_hurtbox_sth_entered() -> void:
-	print("hi wall")
+func _on_kinetic_hurtbox_body_entered(body: Node2D) -> void:
+	print("stopped by: ", body.name)
 	explode()
