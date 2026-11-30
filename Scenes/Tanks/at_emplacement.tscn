@@ -38,6 +38,7 @@ radius = 0.01
 
 [node name="ATEmplacement" type="StaticBody2D" unique_id=1649851689 groups=["enemy"]]
 material = SubResource("CanvasItemMaterial_4r2s0")
+collision_layer = 0
 script = SubResource("GDScript_lspew")
 
 [node name="AtEmplacementBase" type="Sprite2D" parent="." unique_id=1166538355]
@@ -55,7 +56,7 @@ metadata/_custom_type_script = "uid://ckvxm6wq2mwds"
 
 [node name="EnemyGunner" type="Node2D" parent="ATCommander" unique_id=1370465733]
 script = ExtResource("2_if2w5")
-SPOTTING_RANGE = 600.0
+SPOTTING_RANGE = 500.0
 REACTION_TIME = 1.0
 metadata/_custom_type_script = "uid://x3u11tcrt4ls"
 
