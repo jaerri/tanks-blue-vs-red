@@ -61,17 +61,27 @@ Mojolaoluwa Adebayo"
 [node name="ResourcesLabel" type="Label" parent="." unique_id=820052538]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.9
+anchor_left = 0.55
 anchor_top = 0.3
-anchor_right = 0.9
+anchor_right = 0.95
 anchor_bottom = 0.5
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 20
 text = "RESOURCES
 Engine: Godot
-Graphics and Sprites: TBC
-Background Music: TBC
-Sound Effects: TBC"
+Graphics and Sprites: Cadelak Gamez
+
+AUDIO CREDITS
+Cannon: Kneeling, sound 448002 (CC0)
+Tank movement: SoundFX.studio, sound 456271
+(CC BY-NC 4.0)
+Menu music: RAME / RokZRooM, sound 581588
+(CC BY 4.0)
+Battle music: harrisonlace, sound 868964
+(licence to confirm on the individual page)
+
+Audio effects created for this project:
+Projectile impact and tank explosion"
 
 [node name="BackButton" type="Button" parent="." unique_id=2032514513]
 layout_mode = 0
