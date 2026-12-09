@@ -77,11 +77,9 @@ Tank movement: SoundFX.studio, sound 456271
 (CC BY-NC 4.0)
 Menu music: RAME / RokZRooM, sound 581588
 (CC BY 4.0)
-Battle music: harrisonlace, sound 868964
-(licence to confirm on the individual page)
-
-Audio effects created for this project:
-Projectile impact and tank explosion"
+Battle music: freesound.org 868964 (CC0)
+Projectile impact and tank explosion: Cadelak 
+Gamez"
 
 [node name="BackButton" type="Button" parent="." unique_id=2032514513]
 layout_mode = 0
