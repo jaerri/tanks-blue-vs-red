@@ -34,7 +34,7 @@ jobs:
           printf '%s' "$VERSION" > .VERSION
       - name: Web Build
         run: |
-          godot -v --headless --export-debug "Web"
+          godot -v --headless --export-release "Web"
       - name: Upload Artifact
         uses: actions/upload-pages-artifact@v4
         with:
