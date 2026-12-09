@@ -170,7 +170,7 @@ polygon = PackedVector2Array(2169, 746, 754, 701, 674, 1344, 1925, 1418)
 
 [node name="PatrolPath3" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="3" unique_id=1041318139 groups=["enemy_patrol_paths"]]
 color = Color(1, 1, 1, 0)
-polygon = PackedVector2Array(2151, 1037, 329, 1017, 674, 1344, 1899, 1562)
+polygon = PackedVector2Array(2151, 1037, 329, 1017, 674, 1344, 1902, 1500)
 
 [node name="PatrolPath4" type="Polygon2D" parent="EnemyNavigation" parent_id_path=PackedInt32Array(1233002053) index="4" unique_id=746657157 groups=["enemy_patrol_paths"]]
 color = Color(1, 1, 1, 0)
@@ -220,18 +220,10 @@ position = Vector2(1694, 623)
 z_index = 0
 position = Vector2(2285, 831)
 
-[node name="RedTank5" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="4" unique_id=2077574168 instance=ExtResource("2_c5oim")]
-z_index = 0
-position = Vector2(2285, 991)
-
-[node name="RedTank6" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="5" unique_id=1537267391 instance=ExtResource("2_c5oim")]
-z_index = 0
-position = Vector2(2298, 1180)
-
-[node name="ATEmplacement" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="6" unique_id=1649851689 instance=ExtResource("7_2jaon")]
+[node name="ATEmplacement" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="4" unique_id=1649851689 instance=ExtResource("7_2jaon")]
 position = Vector2(1960, 1339)
 
-[node name="ATEmplacement2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="7" unique_id=394177301 instance=ExtResource("7_2jaon")]
+[node name="ATEmplacement2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="5" unique_id=394177301 instance=ExtResource("7_2jaon")]
 position = Vector2(1958, 359)
 
 [node name="BlueTank" parent="." index="8" unique_id=736965105 instance=ExtResource("3_vr4rd")]

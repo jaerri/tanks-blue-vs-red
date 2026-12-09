@@ -80,6 +80,11 @@ to = NodePath("../../Search")
 event = &"navigation_finished"
 delay_in_seconds = "0.0"
 
+[node name="CancelSeek" type="Node" parent="StateChart/Root/Loiter/Seek" unique_id=287757888]
+script = ExtResource("5_b3bm4")
+to = NodePath("../../Search")
+delay_in_seconds = "15.0"
+
 [node name="Search" type="Node" parent="StateChart/Root/Loiter" unique_id=1518802198]
 script = ExtResource("4_skqrr")
 

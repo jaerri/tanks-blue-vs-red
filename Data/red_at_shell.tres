@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="ShellData" format=3 uid="uid://l11xv5c8m5ur"]
 
+[ext_resource type="Curve" uid="uid://clv55bmt032g0" path="res://Data/accuracy_range_curve.tres" id="1_20q6j"]
 [ext_resource type="Curve" uid="uid://dilec6b5llk81" path="res://Data/tank_damage_curve.tres" id="1_k1dmn"]
 [ext_resource type="Script" uid="uid://oom4tqxbbqu8" path="res://Data/shell_data.gd" id="2_20q6j"]
 [ext_resource type="PackedScene" uid="uid://deivlglndo82p" path="res://Scenes/shell.tscn" id="3_wpyq1"]
@@ -9,12 +10,14 @@ script = ExtResource("2_20q6j")
 shell = ExtResource("3_wpyq1")
 FLIGHT_SPEED = 600.0
 MIN_RANGE = 10.0
-MAX_RANGE = 500.0
+MAX_RANGE = 450.0
 RELOAD_SEC = 6.0
 KINETIC_DAMAGE_CURVE = ExtResource("1_k1dmn")
 MIN_KINETIC_DAMAGE = 15.0
 MAX_KINETIC_DAMAGE = 45.0
-BASE_DISPERSION = 20.0
+BASE_DISPERSION = 40.0
 ACCURACY_SPEED_FACTOR = 0.0
 ACCURACY_STEER_FACTOR = 0.0
+ACCURACY_RANGE_CURVE = ExtResource("1_20q6j")
+ACCURACY_AIM_FACTOR = 20.0
 metadata/_custom_type_script = "uid://oom4tqxbbqu8"

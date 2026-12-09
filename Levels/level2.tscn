@@ -183,9 +183,6 @@ position = Vector2(1461, 251)
 [node name="RedTank3" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="5" unique_id=1875726530 instance=ExtResource("6_xv7eh")]
 position = Vector2(2002, 115)
 
-[node name="RedTank4" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="6" unique_id=1192368447 instance=ExtResource("6_xv7eh")]
-position = Vector2(1153, 931)
-
 [node name="VictoryZone" type="Area2D" parent="." index="8" unique_id=338002246]
 unique_name_in_owner = true
 position = Vector2(2074, 295)

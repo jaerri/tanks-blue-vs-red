@@ -30,8 +30,9 @@ func explode(kinetic: bool = false):
 	# enable explosiooo
 	EffectSpawner.spawn_combat_effect(global_position, false)
 	if not kinetic:
-			$ExplosiveHurtbox/CollisionShape2D.set_deferred("disabled", false)
-			await get_tree().create_timer(0.2).timeout
+		print("explode")
+		$ExplosiveHurtbox/CollisionShape2D.set_deferred("disabled", false)
+		await get_tree().create_timer(0.5).timeout
 	queue_free()
 
 # get kinetic also means shell has hit, destroy
@@ -48,7 +49,7 @@ func get_kinetic_damage(_hitbox: Hitbox) -> float:
 
 # explosive does not call explode, allow multiple hits
 func get_explosive_damage(hitbox: Hitbox) -> float:
-	print("explosive")
+	print("explosive damage")
 	var r = hitbox.global_position.distance_to($ExplosiveHurtbox.global_position)
 	return data.EXPLOSIVE_DAMAGE * max(0.0, 1.0 - r / data.EXPLOSIVE_RANGE)
 

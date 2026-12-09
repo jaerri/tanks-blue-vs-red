@@ -110,11 +110,11 @@ func _update_dispersion(delta: float) -> void:
 	var steer_penalty := 0.0
 	if "angular_velocity" in get_parent():
 		steer_penalty = abs(rad_to_deg(get_parent().angular_velocity)) * shell_data.ACCURACY_STEER_FACTOR
-	var range_penalty := fly_distance / shell_data.MAX_RANGE * shell_data.ACCURACY_RANGE_FACTOR
+	var range_penalty := shell_data.ACCURACY_RANGE_CURVE.sample(fly_distance / shell_data.MAX_RANGE)
 	var aim_penalty := previous_aimpoint.distance_to(actual_aimpoint) * shell_data.ACCURACY_AIM_FACTOR
 	previous_aimpoint = actual_aimpoint
 	
-	var penalty = move_penalty + steer_penalty + range_penalty + aim_penalty
+	var penalty = move_penalty + steer_penalty + aim_penalty
 
-	var target_dispersion: float = min(shell_data.BASE_DISPERSION + penalty, shell_data.MAX_DISPERSION)
+	var target_dispersion: float = (shell_data.BASE_DISPERSION + penalty) * range_penalty 
 	dispersion = move_toward(dispersion, target_dispersion, shell_data.ACCURACY_RECOVERY_RATE * delta)
