@@ -30,6 +30,22 @@ func _ready() -> void:
 func _on_enemy_destroy(tank: Node2D) -> void:
 	remaining -= 1
 	print(tank.name, " destroyed! Remaining: ", remaining)
+	# guide last tank to player, to end the level quickly
+	if remaining == 1:
+		var enemy = get_tree().get_nodes_in_group("enemy").filter(func(t):
+			return t is Tank && not t.destroyed && t.commander is EnemyTankCommander
+		)
+		if not enemy.is_empty():
+			var timer := Timer.new()
+			timer.one_shot = false
+			timer.autostart = true
+			timer.wait_time = 20.0
+			var guide_enemy = func():
+				print("guiding ", enemy[0].name, " to player")
+				enemy[0].commander.notify_target(player.global_position)
+			guide_enemy.call()
+			timer.timeout.connect(guide_enemy)
+			add_child(timer)
 
 func _on_player_destroy(_tank: Node2D) -> void:
 	lose()

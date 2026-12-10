@@ -105,8 +105,8 @@ metadata/_custom_type_script = "uid://x3u11tcrt4ls"
 
 [connection signal="state_entered" from="StateChart/Root/Patrol" to="." method="_on_patrol_state_entered"]
 [connection signal="state_physics_processing" from="StateChart/Root/Patrol" to="." method="_on_patrol_state_physics_processing"]
-[connection signal="state_entered" from="StateChart/Root/Hunt" to="." method="_on_engaging_state_entered"]
-[connection signal="state_physics_processing" from="StateChart/Root/Hunt" to="." method="_on_engaging_state_physics_processing"]
+[connection signal="state_entered" from="StateChart/Root/Hunt" to="." method="_on_hunt_state_entered"]
+[connection signal="state_physics_processing" from="StateChart/Root/Hunt" to="." method="_on_hunt_state_physics_processing"]
 [connection signal="state_entered" from="StateChart/Root/Loiter/Seek" to="." method="_on_seek_state_entered"]
 [connection signal="event_received" from="StateChart/Root/Loiter/Search" to="." method="_on_search"]
 [connection signal="state_entered" from="StateChart/Root/Loiter/Search" to="." method="_on_search" binds= [&"navigation_finished"]]

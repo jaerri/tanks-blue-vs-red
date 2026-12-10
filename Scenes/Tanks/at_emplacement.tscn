@@ -18,6 +18,8 @@ script/source = "extends StaticBody2D
 
 signal destroy
 
+@export var commander: Commander
+
 var destroyed: bool = false;
 func _on_hitbox_die() -> void:
 	if destroyed:
@@ -39,9 +41,10 @@ radius = 20.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_s0pca"]
 radius = 0.01
 
-[node name="ATEmplacement" type="StaticBody2D" unique_id=1649851689 groups=["enemy"]]
+[node name="ATEmplacement" type="StaticBody2D" unique_id=1649851689 node_paths=PackedStringArray("commander") groups=["enemy", "navigation_polygon_source_geometry_group"]]
 material = SubResource("CanvasItemMaterial_4r2s0")
 script = SubResource("GDScript_lspew")
+commander = NodePath("ATCommander")
 
 [node name="AtEmplacementBase" type="Sprite2D" parent="." unique_id=1166538355]
 use_parent_material = true
