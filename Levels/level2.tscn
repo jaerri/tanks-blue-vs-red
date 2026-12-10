@@ -32,6 +32,12 @@ light_mode = 1
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1c22n"]
 light_mode = 1
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_ppd48"]
+light_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_bl3jk"]
+light_mode = 1
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_ojro4"]
 radius = 200.0
 
@@ -153,16 +159,27 @@ z_index = 2
 material = SubResource("CanvasItemMaterial_ijnin")
 position = Vector2(1820, 1400)
 
-[node name="AmmoSpot1" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="2" unique_id=160165871 instance=ExtResource("99_supply")]
+[node name="HealthSpot3" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="2" unique_id=1087077552 instance=ExtResource("99_supply")]
 z_index = 2
 material = SubResource("CanvasItemMaterial_lr0ko")
+position = Vector2(919, 140)
+
+[node name="AmmoSpot1" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="3" unique_id=160165871 instance=ExtResource("99_supply")]
+z_index = 2
+material = SubResource("CanvasItemMaterial_1c22n")
 position = Vector2(300, 1400)
 supply_type = 1
 
-[node name="AmmoSpot2" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="3" unique_id=330834855 instance=ExtResource("99_supply")]
+[node name="AmmoSpot2" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="4" unique_id=330834855 instance=ExtResource("99_supply")]
 z_index = 2
-material = SubResource("CanvasItemMaterial_1c22n")
+material = SubResource("CanvasItemMaterial_ppd48")
 position = Vector2(2200, 800)
+supply_type = 1
+
+[node name="AmmoSpot3" parent="Pickups" parent_id_path=PackedInt32Array(1082005641) index="5" unique_id=981906578 instance=ExtResource("99_supply")]
+z_index = 2
+material = SubResource("CanvasItemMaterial_bl3jk")
+position = Vector2(635, 311)
 supply_type = 1
 
 [node name="ATEmplacement" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="0" unique_id=1649851689 instance=ExtResource("7_ojro4")]

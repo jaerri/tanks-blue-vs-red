@@ -220,10 +220,14 @@ position = Vector2(1694, 623)
 z_index = 0
 position = Vector2(2285, 831)
 
-[node name="ATEmplacement" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="4" unique_id=1649851689 instance=ExtResource("7_2jaon")]
+[node name="RedTank5" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="4" unique_id=983906186 instance=ExtResource("2_c5oim")]
+z_index = 0
+position = Vector2(2059, 1479)
+
+[node name="ATEmplacement" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="5" unique_id=1649851689 instance=ExtResource("7_2jaon")]
 position = Vector2(1960, 1339)
 
-[node name="ATEmplacement2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="5" unique_id=394177301 instance=ExtResource("7_2jaon")]
+[node name="ATEmplacement2" parent="Enemies" parent_id_path=PackedInt32Array(1460613376) index="6" unique_id=394177301 instance=ExtResource("7_2jaon")]
 position = Vector2(1958, 359)
 
 [node name="BlueTank" parent="." index="8" unique_id=736965105 instance=ExtResource("3_vr4rd")]
